@@ -182,6 +182,12 @@
         </div>
       </ul>
     </li>
+    <br /><br />
+    <router-link
+      to="/wishadresses"
+      v-if="this.getters.user().uid === this.constants.adminUid"
+      >Liste epost-adresser til deltagere</router-link
+    ><br /><br />
   </div>
 </template>
 
