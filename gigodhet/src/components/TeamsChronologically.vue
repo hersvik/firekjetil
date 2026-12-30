@@ -73,7 +73,7 @@ export default {
       );
     },
     unconfirmedKoblinger() {
-      return this.koblinger.filter((k) => k.status !== "confirmed");
+      return this.koblinger.filter((k) => k.status === "proposed");
     },
   },
   firestore() {

@@ -33,18 +33,18 @@
             <!-- <div v-if="kobling.koblingType == 'team'"> -->
 
             <span
-              @click="confirmLink(kobling.id, kobling.teamName)"
+              v-if="kobling.status == 'proposed'"
+              @click="confirmLink(kobling.id, kobling.teamName, kobling.teamId)"
               style="cursor: pointer;"
               class="koblingClickable"
             >
-              {{
-                kobling.status === "confirmed" || kobling.status === "rejected"
-                  ? ""
-                  : "💥"
-              }}
+              {{ kobling.status == "proposed" ? "💥" : "" }}
             </span>
             <span>
               {{ kobling.status === "rejected" ? "🛑" : "" }}
+              {{ kobling.status === "confirmed" ? "🟢" : "" }}
+
+              {{ kobling.status }}
             </span>
             <router-link
               :to="{
@@ -71,9 +71,9 @@
             @click="isShowingRejectedKoblinger = !isShowingRejectedKoblinger"
           >
             <span v-if="isShowingRejectedKoblinger">
-              ..skjul avslag
+              ..skjul andre
             </span>
-            <span v-else>... vis avslag</span>
+            <span v-else>... vis andre</span>
           </span>
           <br />
           +
@@ -90,7 +90,7 @@
           <button
             type="button"
             :disabled="!selectedForKobling"
-            @click="addLink('offer')"
+            @click="addLink('proposed')"
           >
             Som tilbud 💥
           </button>
@@ -692,7 +692,9 @@ export default {
       if (this.isShowingRejectedKoblinger) {
         return this.koblinger;
       } else {
-        return this.koblinger.filter((k) => k.status !== "rejected");
+        return this.koblinger.filter(
+          (k) => k.status !== "rejected" && k.status !== "by_others",
+        );
       }
     },
     sortedRegistrations() {
@@ -871,6 +873,20 @@ Utstyr på stedet: ${this.wish.equipment}%0D%0A`;
     customSaveFunction() {
       this.save();
     },
+    async setOtherLinksTaken(currentTeamId) {
+      const snapshot = await db
+        .collection("koblinger")
+        .where("wishId", "==", this.wish.id)
+        .get();
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        if (data.teamId !== currentTeamId && data.status === "proposed") {
+          doc.ref.update({
+            status: "by_others",
+          });
+        }
+      });
+    },
     addLink(status) {
       const optionValue = this.selectedForKobling;
       if (optionValue.ownerUid === this.wish.agentUid) {
@@ -895,9 +911,11 @@ Utstyr på stedet: ${this.wish.equipment}%0D%0A`;
           status: status,
           timeCreated: new Date(),
         })
-        .then(() => {
+        .then(async () => {
           // alert("save'a");
+          let currentTeamId = this.selectedForKobling.ownerUid;
           this.selectedForKobling = "";
+          this.setOtherLinksTaken(currentTeamId);
         })
         .catch(function(error) {
           alert("Kunne ikke lagre ny kobling. (" + error + ")");
@@ -910,7 +928,7 @@ Utstyr på stedet: ${this.wish.equipment}%0D%0A`;
           .delete();
       }
     },
-    confirmLink(koblingId, name) {
+    confirmLink(koblingId, name, teamId) {
       if (confirm("Bekreft kobling til " + name + "? (dvs. skjul 💥-merket)")) {
         if (koblingId) {
           db.collection("koblinger")
@@ -918,6 +936,7 @@ Utstyr på stedet: ${this.wish.equipment}%0D%0A`;
             .set({ status: "confirmed" }, { merge: true })
             .then(() => {
               // alert("Lagret kobling ✅ ");
+              this.setOtherLinksTaken(teamId);
             })
             .catch(function(error) {
               alert("Kunne ikke lagre kobling. (" + error + ")");

@@ -114,6 +114,7 @@
     <h2>Oppdrag</h2>
 
     <li class="list-group" style="opacity: 0.4;">
+      <!-- OLD !!!! - Old wish assigment architecture -->
       <ul
         v-for="wish in chronologicalWishes"
         :key="wish.id"
@@ -125,6 +126,7 @@
         {{
           wish.created.toDate().toLocaleDateString()
         }} -->
+        gammel koblingstype
         <router-link :to="{ name: 'endreWish', params: { id: wish.id } }">
           <em>{{ wish.target.address }} </em>
           <strong>{{ wish.title || "(mangler tittel på oppdraget)" }}</strong>
@@ -146,12 +148,15 @@
         :key="idx"
         class="list-group-item"
       >
+        {{
+          kobling.status === "rejected" ? "🛑 avslått" : ""
+        }}
         <span
           @click="toggleKoblingConfirmed(kobling.id, 'confirmed')"
           style="cursor: pointer;"
           class="koblingClickable"
         >
-          {{ kobling.status === "confirmed" ? "" : "💥" }}</span
+          {{ kobling.status === "proposed" ? "💥" : "" }}</span
         >
         <router-link
           :to="{ name: 'endreWish', params: { id: kobling.wishId } }"
@@ -166,7 +171,7 @@
           @click="
             toggleKoblingConfirmed(
               kobling.id,
-              kobling.status === 'confirmed' ? '' : 'confirmed',
+              kobling.status === 'confirmed' ? 'proposed' : 'confirmed',
             )
           "
         >
@@ -174,13 +179,17 @@
             kobling.status === "confirmed"
               ? "endre til ubekreftet"
               : "merk som bekreftet"
+          }}{{
+            kobling.status === "by_others"
+              ? "- 🟡selv om annet team har takket ja"
+              : ""
           }}</button
         >&nbsp;
         <span
           @click="deleteKobling(kobling.id, kobling.wishTitle)"
           style="cursor: pointer;"
         >
-          ✘ fjern kobling
+          ✘&nbsp;fjern&nbsp;kobling
         </span>
 
         <!-- <span
