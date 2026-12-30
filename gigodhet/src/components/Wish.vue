@@ -643,7 +643,6 @@ export default {
         confirmedNonsensitive: false,
         planChangedDetails: "",
       },
-      registrations: [],
       koblinger: [],
       selectedForKobling: "",
       suppressWatchOnce: true,
@@ -663,9 +662,6 @@ export default {
     let result = {};
     if (this.id) {
       result.wish = db.collection("wishes").doc(this.id);
-    }
-    if (getters.user().uid === constants.adminUid) {
-      result.registrations = db.collection("registrations"); //unused for now?
     }
     if (this.id && getters.user().uid === constants.adminUid) {
       result.koblinger = db
@@ -696,28 +692,6 @@ export default {
           (k) => k.status !== "rejected" && k.status !== "by_others",
         );
       }
-    },
-    sortedRegistrations() {
-      if (!this || !this.registrations) {
-        return;
-      }
-      let copy = this.registrations.slice();
-      copy = copy.filter((r) => !r.removedBy);
-
-      return copy.sort((a, b) => {
-        let aName = a.primaryPerson.firstName || "";
-        let bName = b.primaryPerson.firstName || "";
-        if (a.primaryPerson.lastName) {
-          aName += " " + a.primaryPerson.lastName;
-        }
-        if (b.primaryPerson.lastName) {
-          bName += " " + b.primaryPerson.lastName;
-        }
-        return (
-          b.participants.length - a.participants.length ||
-          aName.localeCompare(bName)
-        );
-      });
     },
     stringifiedTimelessWish() {
       let timelessWish = { ...this.wish };
