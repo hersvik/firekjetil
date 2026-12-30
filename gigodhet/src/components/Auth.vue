@@ -17,28 +17,22 @@
     >
       <!-- <h4>Godhet Stavanger</h4> -->
       <p class="lead">
-        Logg på med en e-postadresse for å komme videre ⬆️
-        <br />Første gang får du velge passord selv ("choose password"). Neste
-        gang, hvis du har glemt passordet ditt kan du trykke
-        <em>trouble signin in</em> ved passordfeltet, og endre passord via
-        mail/spam-folderen.
+        Logg på med en e-postadresse for å komme videre ⬆️, <br />eller les
+        videre for hjelp: <br /><br />Første gang får du velge passord selv
+        ("choose password"). Neste gang, hvis du har glemt passordet ditt kan du
+        trykke <em>trouble signin in</em> ved passordfeltet, og endre passord.
         <span style="opacity: 0.5;"
-          >Alternativt kan du bruke en falsk epostadresse. Da kommer du lett
-          inn, men det blir vanskeligere å finne tilbake til det du har sendt
-          inn fra andre maskiner enn den du brukte. Helt greit å gjøre, vi
-          merker faktisk ikke forskjell. Det er en perfekt løsning dersom du
-          skulle ønske du slapp å logge inn i utgangspunktet, og din
-          kontakt-info som f.eks. epost adresse fylles ut i skjemaet senere
+          >Alternativt kan du bruke en falsk epostadresse til selve påloggingen.
+          Din kontakt-info som f.eks. epost-adresse fylles ut i skjemaet senere
           likevel.</span
         >
       </p>
       <p class="lead">
-        Vi kan registrere for deg også, om du synes det er lettere, bare send
-        hvilke dager du vil delta (eller beskrivelse av oppdrag du vil foreslå)
-        til
-        <em>stavanger@godhet.no</em>, så bekrefter vi når vi sjekker mail, evt
-        etterspør vi detaljer ved behov. <br />Dersom vi registrerer for deg kan
-        det være lurt å sjekke
+        Vi kan registrere for deg også, om du står fast, bare send hvilke dager
+        du vil delta (eller beskrivelse av oppdrag du vil foreslå) til
+        <em>stavanger@godhet.no</em>, så bekrefter vi når vi sjekker mail, og
+        evt etterspør detaljer ved behov. <br />Dersom vi registrerer for deg
+        kan det være lurt om du først leser
         <a href="/deltager_skjema_mobil_10mai2026.pdf">
           kopi av deltager-skjema med info </a
         >.
@@ -86,12 +80,10 @@
       <div v-if="showHowAnonymous">
         I det tilfellet er det mulig å dikte opp en fantasi-epost og/eller bruke
         kallenavn. Merk at kontoen du oppretter her <em>ikke</em> kan brukes noe
-        annet sted på internett uansett. Husk, hvis du dikter en epostadresse,
-        bør du vurdere å skrive den ned inkludert passordet du velger, fordi
-        glemt passord-tjenesten ikke vil kunne hjelpe deg når eposten du angir
-        er falsk. I skjemaene du sender inn blir du spurt på nytt om hvem du er,
-        evt. hvem personen du ønsker å melder på er, så der velger du selv
-        hvilke opplysninger du vil oppgi.
+        annet sted på internett uansett. Vi kan alltids gjøre endringer for deg,
+        så ingen fare om du mister passordet. I skjemaene du sender inn blir du
+        spurt på nytt om kontaktinfo, så der velger du selv hvem sine
+        opplysninger du vil oppgi.
       </div>
       <br />
       <br />

@@ -105,8 +105,9 @@
       </span>
       <div class="">
         Takk for påmeldingen! Se nedenfor for å lese innsendt påmelding. Gjerne
-        gjør endringer ved å sende inn på nytt! 😃 Du vil bli kontaktet når
-        godhetsuken nærmer seg - med mindre du allerede tilhører et team.
+        gjør endringer ved å sende inn på nytt! Du kan komme tilbake senere
+        også, altså <strong>godhetstavanger.no</strong> 😃 Du vil bli kontaktet
+        når godhetsuken nærmer seg - med mindre du allerede tilhører et team.
       </div>
     </div>
 

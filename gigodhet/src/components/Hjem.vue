@@ -22,13 +22,9 @@
         </p>
         <a href="/auth">
           <button type="button" class="btn btn-primary btn-lg">
-            Denne veien inn
+            Klikk her
           </button>
         </a>
-        <span style="color: grey">
-          – Du klarer ikke å ødelegge noe her 😉, klikk og se evt. hjelp på
-          neste side.</span
-        >
       </div>
       <div v-else>
         <p class="lead logged_in" style="margin-bottom: 1.5em;">
@@ -61,30 +57,6 @@
           ><br />
         </router-link>
         <span class="lead mb-3">&ndash; for "godhetsagenter" i huskirkene</span>
-      </div>
-
-      <hr class="my-4" />
-      <p class="lead">
-        Etter innsending kan du
-        <span style="background-color: white; border-right: solid 2px silver"
-          >endre påmeldinger
-        </span>
-        &nbsp;eller oppdrag som du har meldt inn. Kom i så fall tilbake hit til
-        <strong>godhetstavanger.no</strong>.
-      </p>
-      <p>
-        Teamlederen for akkurat ditt team (som skal være godhetsagenten i
-        huskirken din), får oversikt og kan oppdatere dine saker.
-      </p>
-      <div v-if="!getters.user() || !getters.user().uid">
-        <hr class="my-4" />
-        <p class="lead">
-          💚 Hvis du ikke får til å starte registrering, kan hvem som helst
-          andre gjøre det på dine vegne, ved å logge på som seg selv. Da er det
-          denne personen som har tilgang til å endre opplysningene dine.
-          Alternativt kan du skrive epost til stavanger@godhet.no, så
-          registrerer vi for deg.
-        </p>
       </div>
     </div>
     Kontakt oss: stavanger@godhet.no
